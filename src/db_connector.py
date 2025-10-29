@@ -20,19 +20,17 @@ class Database:
             self.conn = None
             self.cursor = None
 
-    def execute(self, sql):
+    def execute(self, sql, params=None):  # ✅ Acepta parámetros
         if not self.cursor:
             return {"error": "No hay conexión a la base de datos"}
 
         try:
-            self.cursor.execute(sql)
+            self.cursor.execute(sql, params or ())  # ✅ Ejecuta con parámetros si existen
 
-            # Si es una consulta SELECT
             if sql.strip().lower().startswith("select"):
                 resultados = self.cursor.fetchall()
                 return resultados
 
-            # Si es INSERT, UPDATE, DELETE
             self.conn.commit()
             return {"status": "ok"}
 
@@ -42,4 +40,5 @@ class Database:
         except Exception as e:
             print(f"❌ Error inesperado: {e}")
             return {"error": str(e)}
+
 
