@@ -20,3 +20,8 @@ def is_query_safe(sql):
     return True
 
 
+
+
+
+#MARLON ESTUARDO CHEN CACAO 0902-23-5365
+

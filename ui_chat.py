@@ -1,6 +1,6 @@
 import streamlit as st
 from src.agent import Agent
-import time  # ⏱️ necesario para simular la pausa
+import time  #necesario para simular la pausa
 
 st.set_page_config(page_title="VentaQuery", page_icon="🚀", layout="wide")
 
@@ -12,7 +12,7 @@ st.caption("Tu agente inteligente para explorar y consultar tu sistema de ventas
 if "mensajes" not in st.session_state:
     st.session_state.mensajes = []
 
-# 💬 Mostrar historial de mensajes con estilos más resaltados
+#Mostrar historial de mensajes 
 for msg in st.session_state.mensajes:
     if msg["role"] == "user":
         st.markdown(
@@ -96,13 +96,13 @@ for msg in st.session_state.mensajes:
 
                 st.markdown(html, unsafe_allow_html=True)
 
-# 🧠 Entrada del usuario
+#Entrada del usuario
 consulta = st.chat_input("💬 Escribe tu consulta...   Ejemplo: Muestrame la tabla de clientes")
 
 if consulta:
     st.session_state.mensajes.append({"role": "user", "content": consulta})
 
-    # 🕐 Efecto "escribiendo..." con estilo más perceptible
+    #Efecto "escribiendo..." 
     placeholder = st.empty()
     for i in range(3):
         placeholder.markdown(
@@ -117,7 +117,7 @@ if consulta:
         time.sleep(0.5)
     placeholder.empty()
 
-    # ⚙️ Procesar consulta
+    #Procesar consulta
     with st.spinner("Procesando..."):
         respuesta, sql = agent.procesar_consulta(consulta)
 
