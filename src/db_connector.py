@@ -41,8 +41,6 @@ class Database:
             print(f"❌ Error inesperado: {e}")
             return {"error": str(e)}
 
-
-
 #MARLON ESTUARDO CHEN CACAO 0902-23-5365
 
 
