@@ -2,11 +2,32 @@ import streamlit as st
 from src.agent import Agent
 import time  #necesario para simular la pausa
 
-st.set_page_config(page_title="VentaQuery", page_icon="🚀", layout="wide")
+st.set_page_config(page_title="AI ASISTENTE VENTA", page_icon="🤖", layout="wide")
+
+# CSS para fondo RGB futurista con colores llamativos que cambian
+st.markdown(
+    """
+    <style>
+    @keyframes gradientShift {
+        0% { background: linear-gradient(45deg, rgb(51, 0, 0), rgb(0, 51, 0), rgb(0, 0, 51)); }
+        33% { background: linear-gradient(45deg, rgb(0, 51, 0), rgb(0, 0, 51), rgb(51, 0, 0)); }
+        66% { background: linear-gradient(45deg, rgb(0, 0, 51), rgb(51, 0, 0), rgb(0, 51, 0)); }
+        100% { background: linear-gradient(45deg, rgb(51, 0, 0), rgb(0, 51, 0), rgb(0, 0, 51)); }
+    }
+    .stApp {
+        animation: gradientShift 5s infinite;
+        color: white;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
 
 agent = Agent()
 
-st.title("🚀 VentaQuery")
+st.title("AI ASISTENTE VENTA")
+# Imagen del robot simulando IA
+st.markdown("<div style='font-size: 150px; text-align: center;'>🤖</div>", unsafe_allow_html=True)
 st.caption("Tu agente inteligente para explorar y consultar tu sistema de ventas.")
 
 if "mensajes" not in st.session_state:
@@ -41,7 +62,7 @@ for msg in st.session_state.mensajes:
             if tabla:
                 columnas = tabla[0].keys()
 
-                # 🔍 Detectar tipo de tabla por columnas
+                #Detectar tipo de tabla por columnas
                 icono = "📄 Resultados"
                 if set(columnas) >= {"id_cliente", "nombre", "telefono", "direccion"}:
                     icono = "🧑 Clientes"
@@ -141,5 +162,3 @@ if consulta:
 
 
 
-
-#MARLON ESTUARDO CHEN CACAO 0902-23-5365
